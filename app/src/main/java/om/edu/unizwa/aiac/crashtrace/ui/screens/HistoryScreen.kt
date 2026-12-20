@@ -9,14 +9,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -276,14 +281,15 @@ private fun CaseCardItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(96.dp),
+                .heightIn(min = 96.dp)
+                .height(IntrinsicSize.Min),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Left Vertical Badge Strip (Matching Screen 2 Mockup)
+            // Left Vertical Badge Strip
             Box(
                 modifier = Modifier
-                    .width(36.dp)
-                    .fillMaxSize()
+                    .width(40.dp)
+                    .fillMaxHeight()
                     .background(badgeColor, RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -293,6 +299,11 @@ private fun CaseCardItem(
                     fontSize = 10.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.sp,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier
+                        .wrapContentWidth(unbounded = true)
+                        .rotate(-90f),
                 )
             }
 
@@ -338,6 +349,8 @@ private fun CaseCardItem(
                         text = gpsText,
                         fontSize = 12.sp,
                         color = Color(0xFF64748B),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
 
